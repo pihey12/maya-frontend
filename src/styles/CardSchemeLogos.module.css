@@ -1,0 +1,21 @@
+.wrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.logo {
+  padding: 0.25rem 0.35rem;
+  border-radius: 4px;
+  transition: background 0.2s, opacity 0.2s;
+  opacity: 0.55;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo.detected {
+  opacity: 1;
+  background: rgba(26, 115, 232, 0.14);
+}

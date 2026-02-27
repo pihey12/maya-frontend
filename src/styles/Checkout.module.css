@@ -1,0 +1,176 @@
+.page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: #e8e8e8;
+  padding: 1rem;
+  box-sizing: border-box;
+  overflow-x: hidden;
+}
+
+.contentWrap {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.contentInner {
+  width: 100%;
+}
+
+.container {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.leftColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.topBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 1.25rem;
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: #1a73e8;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.walletCard {
+  background: #fff;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.cardCard {
+  background: #fff;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  margin: 0 0 1.25rem 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #555;
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  height: 2px;
+  background: #bbb;
+}
+
+.divider::before {
+  margin-right: 0.75rem;
+}
+
+.divider::after {
+  margin-left: 0.75rem;
+}
+
+.backLink:hover {
+  text-decoration: underline;
+}
+
+.securityBanner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  color: #666;
+  padding-top: 1rem;
+  margin-top: 0.5rem;
+  border-top: 1px solid #eee;
+}
+
+.securityIcon {
+  font-size: 1rem;
+}
+
+.securitySub {
+  color: #888;
+}
+
+/* Desktop: two columns */
+@media (min-width: 1024px) {
+  .contentWrap {
+    padding: 0 2rem;
+  }
+
+  .container {
+    grid-template-columns: 1fr 340px;
+    align-items: start;
+  }
+
+  .walletCard,
+  .cardCard {
+    padding: 2rem;
+  }
+}
+
+/* Tablet (e.g. iPad Air): same alignment as iPhone – top bar and container share same width */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .contentInner {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .container {
+    min-width: 0;
+  }
+}
+
+/* Mobile: single column, Order Summary first, then payment methods */
+@media (max-width: 767px) {
+  .page {
+    padding-left: max(1rem, env(safe-area-inset-left));
+    padding-right: max(1rem, env(safe-area-inset-right));
+    padding-top: max(0.75rem, env(safe-area-inset-top));
+    padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+  }
+
+  .contentWrap {
+    padding: 0;
+    min-width: 0;
+  }
+
+  .container {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .leftColumn {
+    min-width: 0;
+    order: 2;
+  }
+
+  .orderSummaryWrap {
+    order: 1;
+    min-width: 0;
+  }
+
+  .walletCard,
+  .cardCard {
+    padding: 1.25rem;
+    min-width: 0;
+  }
+}
